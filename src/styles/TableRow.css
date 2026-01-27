@@ -1,0 +1,198 @@
+.table-row {
+  border-bottom: 1px solid var(--shape-on-surface-outlines);
+  display: flex;
+  align-items: stretch;
+  min-width: max-content;
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+  transition: background-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+.table-row:hover {
+  background-color: var(--surface-neutral-lighter-variant1);
+}
+
+.row-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  min-width: 1418px;
+  width: max-content;
+}
+
+.left-actions {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  width: 116px;
+  flex-shrink: 0;
+}
+
+.row-checkbox {
+  display: flex;
+  align-items: center;
+  padding: 0 9px;
+  height: 100%;
+  opacity: 0;
+}
+
+.table-row:hover .row-checkbox,
+.table-row.row-selected .row-checkbox {
+  opacity: 1;
+}
+
+.row-notes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  height: 100%;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.note-icon-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+/* Ensure tooltip wrapper doesn't break badge positioning */
+.note-icon-wrapper .tooltip-wrapper {
+  display: flex;
+}
+
+.notification-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--surface-base);
+  box-sizing: border-box;
+}
+
+.notification-badge.sent {
+  background-color: #3B82F6; /* Blue */
+}
+
+.notification-badge.received {
+  background-color: #10B981; /* Green */
+}
+
+.notification-badge.failed,
+.notification-badge.unread {
+  background-color: #EF4444; /* Red */
+}
+
+.row-cell {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  height: 48px;
+  box-sizing: border-box;
+}
+
+.cell-text {
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-m);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-m);
+  color: var(--text-on-neutral-lighter-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.patient-link-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.patient-link {
+  font-family: var(--font-family-main);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  line-height: 20px;
+  color: var(--color-accent2-500);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.patient-link:hover {
+  text-decoration: underline;
+}
+
+.charges-cell {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.tags-cell {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Insurance Badges Container - Overlapping Layout contained within cell */
+.insurance-badges-container {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  max-width: 302px; /* 318px - 16px padding */
+  min-width: 0;
+  overflow: visible; /* Allow tooltips to show outside container */
+}
+
+.insurance-badges-container .insurance-badge-wrapper {
+  position: relative;
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 180px; /* Reduced to ensure proper fit */
+}
+
+/* Create overlapping effect with negative margin-right */
+.insurance-badges-container .insurance-badge-wrapper:not(:last-child) {
+  margin-right: -80px; /* Reduced overlap to fit within container */
+}
+
+/* Ensure badges stack properly with z-index (inverted order - last on top) */
+.insurance-badges-container .insurance-badge-wrapper:nth-child(1) {
+  z-index: 1;
+}
+
+.insurance-badges-container .insurance-badge-wrapper:nth-child(2) {
+  z-index: 2;
+}
+
+.insurance-badges-container .insurance-badge-wrapper:nth-child(3) {
+  z-index: 3;
+}
+
+/* When hovering any badge, bring it to the top so tooltip is visible */
+.insurance-badges-container .insurance-badge-wrapper:hover {
+  z-index: 999 !important;
+}
+
+/* No alerts text styling */
+.no-alerts-text {
+  font-family: var(--font-family-main);
+  font-size: 14px;
+  font-weight: var(--font-weight-regular);
+  line-height: 24px;
+  color: var(--text-on-surface-primary);
+  opacity: 0.6;
+}
+
+/* CollectColumn removed - now rendered by PinnedCollectLayer */

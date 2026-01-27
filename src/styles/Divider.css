@@ -1,0 +1,19 @@
+.divider-container {
+  display: flex;
+  align-items: stretch;
+  align-self: stretch;
+}
+
+.divider {
+  background-color: var(--shape-on-surface-outlines);
+}
+
+.divider-vertical {
+  width: 1px;
+  height: 100%;
+}
+
+.divider-horizontal {
+  height: 1px;
+  width: 100%;
+}

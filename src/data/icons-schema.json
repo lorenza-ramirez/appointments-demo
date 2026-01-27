@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Material Symbols Icon Configuration",
+  "description": "Configuration for Material Symbols icons from Figma",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Schema version"
+    },
+    "source": {
+      "type": "string",
+      "description": "Source of icon definitions"
+    },
+    "icons": {
+      "type": "object",
+      "description": "Icon definitions keyed by icon identifier",
+      "patternProperties": {
+        "^[a-z_]+$": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Material Symbol icon name"
+            },
+            "size": {
+              "type": "number",
+              "description": "Icon size in pixels (from Figma)"
+            },
+            "fill": {
+              "type": "boolean",
+              "description": "Whether icon should be filled (optional)",
+              "default": false
+            },
+            "weight": {
+              "type": "number",
+              "description": "Font weight (100-700, optional)",
+              "default": 400
+            },
+            "grade": {
+              "type": "number",
+              "description": "Grade adjustment (-25 to 200, optional)",
+              "default": 0
+            },
+            "opticalSize": {
+              "type": "number",
+              "description": "Optical size (20, 24, 40, 48, optional)",
+              "default": 24
+            },
+            "usage": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Where this icon is used"
+            }
+          },
+          "required": ["name", "size"]
+        }
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "description": "Default values for optional icon properties"
+    }
+  },
+  "required": ["version", "icons"]
+}

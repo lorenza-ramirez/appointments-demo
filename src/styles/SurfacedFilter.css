@@ -1,0 +1,50 @@
+.surfaced-filter {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.surfaced-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.surfaced-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 12px;
+  background: var(--surface-base);
+  border: 1px solid var(--shape-on-surface-outlines);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-family-main);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-on-surface-primary);
+}
+
+.surfaced-filter-chip-label {
+  font-weight: var(--font-weight-medium);
+}
+
+.surfaced-filter-chip-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--shape-on-surface-secondary);
+  transition: all 0.15s ease;
+}
+
+.surfaced-filter-chip-remove:hover {
+  background: var(--surface-neutral-lighter-variant1);
+  color: var(--text-on-surface-primary);
+}

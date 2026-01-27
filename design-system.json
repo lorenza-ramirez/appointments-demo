@@ -1,0 +1,206 @@
+{
+  "colors": {
+    "primary": {
+      "accent1": {
+        "default": "#181b1b",
+        "25": "#f7f8f8"
+      },
+      "accent2": {
+        "0": "#ffffff",
+        "500": "#1132ee"
+      }
+    },
+    "text": {
+      "onNeutralSurface": {
+        "lighter": {
+          "primary": "#1a1a1a"
+        },
+        "darker": {
+          "primary": "#ffffff"
+        }
+      },
+      "onColoredSurface": {
+        "darker": "#ffffff"
+      },
+      "onSurface": {
+        "primary": "#0f0f0f"
+      }
+    },
+    "surface": {
+      "neutral": {
+        "lighter": {
+          "surface": "#ffffff",
+          "surfaceVariant1": "#f7f7f7",
+          "surfaceVariant2": "#f2f2f2"
+        },
+        "darker": {
+          "inverseSurface": "#1a1a1a"
+        },
+        "transparent": {
+          "lighter": {
+            "transparentSurface": "#ffffff00"
+          }
+        }
+      },
+      "surface": "#ffffff"
+    },
+    "shape": {
+      "onSurface": {
+        "primary": "#0f0f0f",
+        "secondary": "#00000099",
+        "tertiary": "#00000066",
+        "outlines": "#e6e6e6"
+      },
+      "onColoredSurface": {
+        "darker": "#ffffff"
+      },
+      "semantic": {
+        "onSurface": {
+          "success": "#3f8d5c",
+          "highlight": "#1b83e4",
+          "state": {
+            "disabled": "#b3b3b3",
+            "disabledOutline": "#cccccc"
+          }
+        },
+        "onSemanticSurface": {
+          "alert": {
+            "lighter": {
+              "success": "#479e4c",
+              "warning": "#cc7a00",
+              "danger": "#e91916"
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "tab": {
+        "content": {
+          "active": "#1033ef",
+          "inactive": "#666666"
+        },
+        "fill": {
+          "active": "#e7eafd",
+          "inactive": "#ffffff00"
+        }
+      },
+      "checkbox": {
+        "fill": {
+          "enabled": "#3351f1"
+        }
+      },
+      "badge": {
+        "color": {
+          "grey": {
+            "shape": "#666666"
+          }
+        }
+      },
+      "alerts": {
+        "danger": {
+          "shape": "#e8303f"
+        }
+      }
+    },
+    "outlines": {
+      "outlines": "#e6e6e6",
+      "variant1": "#d1d1d1"
+    },
+    "notification": {
+      "lightMode": "#e81e17"
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "main": "Satoshi"
+    },
+    "fontSize": {
+      "xs": "12px",
+      "s": "14px",
+      "m": "14.08px"
+    },
+    "lineHeight": {
+      "s": "18px",
+      "m": "24px"
+    },
+    "fontWeight": {
+      "regular": "400",
+      "medium": "500",
+      "bold": "700"
+    },
+    "styles": {
+      "bodySBold": {
+        "fontFamily": "Satoshi",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "24px",
+        "letterSpacing": "0"
+      },
+      "bodySmallMedium": {
+        "fontFamily": "Satoshi",
+        "fontSize": "14.08px",
+        "fontWeight": "500",
+        "lineHeight": "24px",
+        "letterSpacing": "0"
+      },
+      "bodySmallRegular": {
+        "fontFamily": "Satoshi",
+        "fontSize": "14.08px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "0"
+      },
+      "bodyExtraSmall": {
+        "fontFamily": "Satoshi",
+        "fontSize": "12px",
+        "fontWeight": "500",
+        "lineHeight": "18.08px",
+        "letterSpacing": "0"
+      },
+      "buttonLabel": {
+        "fontFamily": "Satoshi",
+        "fontSize": "14.08px",
+        "fontWeight": "500",
+        "lineHeight": "24px",
+        "letterSpacing": "0"
+      },
+      "linkSmall": {
+        "fontFamily": "Satoshi",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "20px",
+        "letterSpacing": "0"
+      },
+      "badgeLabel": {
+        "fontFamily": "Satoshi",
+        "fontSize": "12px",
+        "fontWeight": "500",
+        "lineHeight": "18px",
+        "letterSpacing": "-0.5px"
+      }
+    }
+  },
+  "spacing": {
+    "xs": "2px",
+    "s": "4px",
+    "m": "8px",
+    "l": "12px",
+    "xl": "16px",
+    "xxl": "20px"
+  },
+  "borderRadius": {
+    "small": "2px",
+    "medium": "6px",
+    "large": "8px",
+    "pill": "50px",
+    "badges": "50px",
+    "buttons": "50px"
+  },
+  "shadows": {
+    "collectColumn": "-5px 0px 4px 0px rgba(0, 0, 0, 0.06)"
+  },
+  "gradients": {
+    "ai": "linear-gradient(-88.6033deg, rgb(128, 68, 255) 2.281%, rgb(69, 84, 229) 50.375%, rgb(38, 112, 255) 98.469%)"
+  }
+}

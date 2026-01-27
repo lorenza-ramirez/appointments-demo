@@ -1,0 +1,54 @@
+.filter-detail-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Title */
+.filter-detail-title {
+  padding: 20px 24px 16px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--shape-on-surface-outlines);
+}
+
+.filter-detail-title h3 {
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  font-weight: var(--font-weight-bold);
+  line-height: 22px;
+  color: var(--text-on-surface-primary);
+  margin: 0;
+}
+
+/* Content */
+.filter-detail-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+
+/* Placeholder */
+.filter-placeholder {
+  padding: 32px 0;
+  text-align: center;
+}
+
+.filter-placeholder p {
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-s);
+  color: var(--shape-on-surface-secondary);
+}
+
+/* Footer */
+.filter-detail-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--shape-on-surface-outlines);
+  flex-shrink: 0;
+  background: var(--surface-base);
+  box-shadow: 0px -2px 6px 0px rgba(0, 0, 0, 0.04);
+}
+
+.filter-clear-button {
+  width: 100%;
+}

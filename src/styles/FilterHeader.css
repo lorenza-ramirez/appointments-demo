@@ -1,0 +1,77 @@
+.filter-header {
+  background-color: var(--surface-base);
+  border-bottom: 1px solid var(--shape-on-surface-outlines);
+  /* DEBUG: Add red border to see exact boundaries */
+  /* border: 2px solid red; */
+}
+
+/* Single bar layout */
+.filter-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px 12px 12px;
+  min-height: 60px;
+  /* DEBUG: Add blue border to see exact boundaries */
+  /* border: 2px solid blue; */
+}
+
+/* LEFT SIDE: Filter button + inline chips */
+.filter-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0; /* Allow flex shrinking */
+}
+
+/* Container for filter chips - single line */
+.filter-chips-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  /* Hide scrollbar but allow scrolling */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.filter-chips-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* RIGHT SIDE: Display + conditional Clear/Save View */
+.filter-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Clear text button (no border, just text) */
+.filter-text-button {
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-family-main);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  color: var(--comp-tab-content-active);
+  cursor: pointer;
+  border-radius: var(--radius-small);
+  transition: background-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.filter-text-button:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+/* Selected state for filter button */
+.button-selected {
+  background-color: var(--comp-tab-fill-active) !important;
+  color: var(--comp-tab-content-active) !important;
+  border-color: var(--comp-tab-content-active) !important;
+}

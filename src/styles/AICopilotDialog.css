@@ -1,0 +1,125 @@
+/* AI Copilot Dialog Overlay */
+.ai-copilot-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: transparent;
+  z-index: 9999;
+  pointer-events: auto;
+}
+
+@keyframes ai-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* AI Copilot Dialog */
+.ai-copilot-dialog {
+  position: absolute;
+  background-color: var(--surface-neutral-lighter-surface);
+  border-radius: 6px;
+  width: 408px;
+  max-width: 90vw;
+  box-shadow: 
+    0px 2px 20px 0px rgba(0, 0, 0, 0.1),
+    0px 4px 10px 0px rgba(0, 0, 0, 0.12);
+  animation: ai-slide-up 0.2s ease-out;
+  transform-origin: top right;
+  pointer-events: auto;
+}
+
+@keyframes ai-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header */
+.ai-copilot-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--shape-on-surface-outlines);
+  border-radius: 6px 6px 0 0;
+  background-color: var(--surface-neutral-lighter-surface);
+}
+
+.ai-copilot-header-content {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.ai-copilot-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: var(--border-radius-button);
+}
+
+.ai-copilot-title {
+  font-family: var(--font-family-main);
+  font-size: 14.08px;
+  font-weight: var(--font-weight-medium);
+  line-height: 24px;
+  color: var(--text-on-neutral-lighter-primary);
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Body */
+.ai-copilot-body {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px 16px 16px;
+}
+
+.ai-copilot-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ai-copilot-explanation {
+  font-family: var(--font-family-main);
+  font-size: 14.08px;
+  font-weight: var(--font-weight-medium);
+  line-height: 24px;
+  color: var(--text-on-neutral-lighter-primary);
+  margin: 0;
+}
+
+/* Gradient Link */
+.ai-copilot-link {
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  font-weight: var(--font-weight-medium);
+  line-height: 24px;
+  text-decoration: none;
+  background: linear-gradient(-88.9576deg, rgb(128, 68, 255) 2.281%, rgb(69, 84, 229) 50.375%, rgb(38, 112, 255) 98.469%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.ai-copilot-link:hover {
+  opacity: 0.8;
+}

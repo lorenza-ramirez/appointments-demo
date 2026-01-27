@@ -1,0 +1,70 @@
+.pinned-collect-layer {
+  grid-column: 2; /* Second column in grid */
+  grid-row: 1;
+  width: 159px;
+  z-index: 100;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden; /* Prevent internal scrolling */
+}
+
+.collect-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px 16px;
+  width: 100%;
+  background-color: var(--surface-base);
+  border-left: 1px solid var(--shape-on-surface-outlines);
+  pointer-events: auto;
+  box-sizing: border-box;
+}
+
+.collect-header-cell {
+  height: 44px;
+  min-height: 44px;
+  max-height: 44px;
+  background-color: var(--surface-neutral-lighter-variant1);
+  position: sticky;
+  top: 0;
+  z-index: 111;
+  box-sizing: border-box;
+  padding: 10px 16px;
+}
+
+.collect-group-spacer {
+  /* Match .time-group-header height exactly */
+  height: 40px;
+  min-height: 40px;
+  max-height: 40px;
+  padding: 8px;
+  background-color: var(--surface-neutral-lighter-variant1);
+  border-left: 1px solid var(--shape-on-surface-outlines);
+  border-bottom: 1px solid var(--shape-on-surface-outlines);
+  box-sizing: border-box;
+}
+
+.collect-row-cell {
+  height: 48px;
+  min-height: 48px;
+  max-height: 48px;
+  border-bottom: 1px solid var(--shape-on-surface-outlines);
+  box-sizing: border-box;
+}
+
+/* Match parent row hover state */
+.table-row:hover + .collect-row-cell,
+.collect-row-cell:hover {
+  background-color: var(--surface-neutral-lighter-variant1);
+}
+
+/* AI Copilot Button - Gradient Icon */
+.ai-copilot-button .icon {
+  background: linear-gradient(271deg, #8044FF 2.28%, #4554E5 50.38%, #2670FF 98.47%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

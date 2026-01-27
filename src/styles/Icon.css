@@ -1,0 +1,51 @@
+/* Material Symbols Icon Styles */
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'liga';
+  /* Prevent text selection */
+  user-select: none;
+  -webkit-user-select: none;
+  /* Prevent baseline shift issues */
+  vertical-align: middle;
+}
+
+.icon {
+  /* Ensure icon doesn't cause layout shifts */
+  flex-shrink: 0;
+  /* Center content */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Prevent text wrapping */
+  white-space: nowrap;
+  /* Inherit color from parent */
+  color: inherit;
+}
+
+/* Prevent jitter in buttons */
+button .icon,
+.btn .icon {
+  line-height: 1;
+  vertical-align: middle;
+}
+
+/* Prevent jitter in table cells */
+.table-row .icon,
+.badge .icon {
+  line-height: 1;
+  vertical-align: middle;
+}
+
+/* Fallback icon indication (only in development) */
+[data-icon-fallback="true"] {
+  opacity: 0.6;
+}

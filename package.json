@@ -1,0 +1,27 @@
+{
+  "name": "appointments-table",
+  "version": "1.0.0",
+  "description": "RCM Appointments List - Detailed Views",
+  "private": true,
+  "dependencies": {
+    "dayjs": "^1.11.19",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.11"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:clean": "npm run kill && npm run dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "audit:icons": "node scripts/auditIcons.js",
+    "kill": "bash scripts/kill-dev-servers.sh",
+    "check-ports": "lsof -i :3000 -i :3001 | grep LISTEN || echo '✅ No servers running on ports 3000-3001'"
+  }
+}

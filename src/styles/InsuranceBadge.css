@@ -1,0 +1,49 @@
+/* Insurance Badge Wrapper */
+.insurance-badge-wrapper {
+  display: flex;
+  min-width: 0;
+  width: 100%;
+  overflow: visible; /* Allow tooltips to show outside wrapper */
+}
+
+/* Insurance Tooltip Content */
+.insurance-tooltip-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 200px;
+}
+
+.insurance-tooltip-title {
+  font-family: var(--font-family-main);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  line-height: 24px;
+  color: var(--text-on-neutral-darker-primary);
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+.insurance-tooltip-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-family-main);
+  font-size: 14px;
+  font-weight: var(--font-weight-regular);
+  line-height: 24px;
+  color: var(--text-on-neutral-darker-primary);
+}
+
+.insurance-tooltip-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+/* Status text */
+.insurance-tooltip-status-text {
+  flex: 1;
+}

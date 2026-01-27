@@ -1,0 +1,81 @@
+.alerts-hover-card {
+  background: var(--surface-neutral-lighter-surface, #FFFFFF);
+  border-radius: 6px;
+  box-shadow: 
+    0px 4px 10px 0px rgba(0, 0, 0, 0.12),
+    0px 2px 20px 0px rgba(0, 0, 0, 0.1);
+  width: 334px;
+  position: absolute;
+  z-index: 1000;
+  top: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.alerts-badge-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.alerts-badge-wrapper:hover .alerts-hover-card {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.alerts-hover-header {
+  background: var(--surface-neutral-lighter-surface, #FFFFFF);
+  border-bottom: 1px solid var(--shape-on-surface-outlines, #E6E6E6);
+  border-radius: 6px 6px 0 0;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.alerts-hover-title {
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--shape-on-surface-primary, #1A1A1A);
+  flex: 1;
+}
+
+.alerts-hover-content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.alerts-hover-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.alerts-hover-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.alerts-hover-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--color-alert-500, #EF4444);
+}
+
+.alerts-hover-text {
+  font-family: var(--font-family-main);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--text-on-neutral-lighter-primary, #1A1A1A);
+  flex: 1;
+}

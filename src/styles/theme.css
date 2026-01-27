@@ -1,0 +1,141 @@
+
+/* =========================
+   Satoshi Font (Local)
+   ========================= */
+
+   @font-face {
+    font-family: 'Satoshi';
+    src: url('/fonts/Satoshi-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  
+  @font-face {
+    font-family: 'Satoshi';
+    src: url('/fonts/Satoshi-Medium.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+  
+  @font-face {
+    font-family: 'Satoshi';
+    src: url('/fonts/Satoshi-Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  
+  :root {
+
+  /* Colors - Primary */
+  --color-accent1-default: #181b1b;
+  --color-accent1-25: #f7f8f8;
+  --color-accent2-0: #ffffff;
+  --color-accent2-500: #1132ee;
+
+  /* Colors - Text */
+  --text-on-neutral-lighter-primary: #1a1a1a;
+  --text-on-neutral-darker-primary: #ffffff;
+  --text-on-colored-darker: #ffffff;
+  --text-on-surface-primary: #0f0f0f;
+
+  /* Colors - Surface */
+  --surface-neutral-lighter-surface: #ffffff;
+  --surface-neutral-lighter-variant1: #f7f7f7;
+  --surface-neutral-lighter-variant2: #f2f2f2;
+  --surface-neutral-darker-inverse: #1a1a1a;
+  --surface-neutral-transparent: rgba(255, 255, 255, 0);
+  --surface-base: #ffffff;
+
+  /* Colors - Shape */
+  --shape-on-surface-primary: #0f0f0f;
+  --shape-on-surface-secondary: rgba(0, 0, 0, 0.6);
+  --shape-on-surface-tertiary: rgba(0, 0, 0, 0.4);
+  --shape-on-surface-outlines: #e6e6e6;
+  --shape-semantic-success: #3f8d5c;
+  --shape-semantic-success-light: #479e4c;
+  --shape-semantic-warning: #cc7a00;
+  --shape-semantic-danger: #e91916;
+  --shape-semantic-highlight: #1b83e4;
+  --shape-state-disabled: #b3b3b3;
+  --shape-state-disabled-outline: #cccccc;
+
+  /* Colors - Components */
+  --comp-tab-content-active: #1033ef;
+  --comp-tab-content-inactive: #666666;
+  --comp-tab-fill-active: #e7eafd;
+  --comp-tab-fill-inactive: rgba(255, 255, 255, 0);
+  --comp-checkbox-fill-enabled: #3351f1;
+  --comp-badge-grey-shape: #666666;
+  --comp-alerts-danger-shape: #e8303f;
+
+  /* Colors - Outlines */
+  --outlines-base: #e6e6e6;
+  --outlines-variant1: #d1d1d1;
+
+  /* Colors - Notification */
+  --notification-light: #e81e17;
+
+  /* Typography */
+  --font-family-main: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-size-xs: 12px;
+  --font-size-s: 14px;
+  --font-size-m: 14.08px;
+  --line-height-s: 18px;
+  --line-height-m: 24px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* Spacing */
+  --spacing-xs: 2px;
+  --spacing-s: 4px;
+  --spacing-m: 8px;
+  --spacing-l: 12px;
+  --spacing-xl: 16px;
+  --spacing-xxl: 20px;
+
+  /* Border Radius */
+  --radius-small: 2px;
+  --radius-medium: 6px;
+  --radius-large: 8px;
+  --radius-pill: 50px;
+  --radius-badges: 50px;
+  --radius-buttons: 50px;
+
+  /* Shadows */
+  --shadow-collect-column: -5px 0px 4px 0px rgba(0, 0, 0, 0.06);
+
+  /* Gradients */
+  --gradient-ai: linear-gradient(-88.6033deg, rgb(128, 68, 255) 2.281%, rgb(69, 84, 229) 50.375%, rgb(38, 112, 255) 98.469%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-m);
+  color: var(--text-on-neutral-lighter-primary);
+  background-color: var(--surface-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}

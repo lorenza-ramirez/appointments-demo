@@ -1,0 +1,147 @@
+.patient-hover-card {
+  background: var(--surface-neutral-lighter-surface, #FFFFFF);
+  border-radius: 6px;
+  box-shadow: 
+    0px 4px 10px 0px rgba(0, 0, 0, 0.12),
+    0px 2px 20px 0px rgba(0, 0, 0, 0.1);
+  width: 374px;
+  position: absolute;
+  z-index: 1000;
+  top: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.patient-link-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.patient-link-wrapper:hover .patient-hover-card {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.patient-hover-header {
+  background: var(--surface-neutral-lighter-surface, #FFFFFF);
+  border-bottom: 1px solid var(--shape-on-surface-outlines, #E6E6E6);
+  border-radius: 6px 6px 0 0;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.patient-hover-title-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex: 1;
+}
+
+.patient-hover-label {
+  font-family: var(--font-family-main);
+  font-size: 14.08px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--text-on-neutral-lighter-secondary, #666666);
+}
+
+.patient-hover-name {
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--shape-on-surface-primary, #1A1A1A);
+}
+
+.patient-hover-icon-btn {
+  background: transparent;
+  border: none;
+  padding: 4px;
+  border-radius: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+  pointer-events: auto;
+}
+
+.patient-hover-icon-btn:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+.patient-hover-icon-btn .material-symbols-outlined {
+  font-size: 20px;
+  color: var(--shape-on-surface-primary, #1A1A1A);
+}
+
+.patient-hover-content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.patient-hover-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.patient-hover-field-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 8px;
+}
+
+.patient-hover-field-column {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.patient-hover-field-label {
+  font-family: var(--font-family-main);
+  font-size: 14.08px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--text-on-neutral-lighter-secondary, #666666);
+  width: 140px;
+  flex-shrink: 0;
+}
+
+.patient-hover-field-column .patient-hover-field-label {
+  width: auto;
+}
+
+.patient-hover-field-value {
+  font-family: var(--font-family-main);
+  font-size: 14.08px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--text-on-neutral-lighter-primary, #1A1A1A);
+  flex: 1;
+  text-align: right;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.patient-hover-field-column .patient-hover-field-value {
+  text-align: left;
+  justify-content: flex-start;
+}
+
+.patient-hover-divider {
+  height: 1px;
+  background-color: var(--shape-on-surface-outlines, #E6E6E6);
+  width: 100%;
+  margin: 8px 0;
+}

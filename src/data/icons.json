@@ -1,0 +1,148 @@
+{
+  "$schema": "./icons-schema.json",
+  "version": "1.0.0",
+  "source": "Figma MCP - Material Symbols Outlined",
+  "icons": {
+    "auto_awesome": {
+      "name": "auto_awesome",
+      "size": 20,
+      "usage": ["AI assist button", "IconButton in collect actions"]
+    },
+    "arrow_right_alt": {
+      "name": "arrow_right_alt",
+      "size": 14,
+      "usage": ["Collect button", "Navigation arrows"]
+    },
+    "monetization_on": {
+      "name": "monetization_on",
+      "size": 16,
+      "usage": ["Charge badges", "Balance indicators", "Payment icons"]
+    },
+    "notification_important": {
+      "name": "notification_important",
+      "size": 16,
+      "usage": ["Alert badges", "Notification counters"]
+    },
+    "mobile_off": {
+      "name": "mobile_off",
+      "size": 20,
+      "usage": ["Mobile status", "Disabled mobile indicator"]
+    },
+    "chat_bubble": {
+      "name": "chat_bubble",
+      "size": 20,
+      "usage": ["Notes icon", "Chat/messaging features"]
+    },
+    "restart_alt": {
+      "name": "restart_alt",
+      "size": 14,
+      "usage": ["Live Eligibility Check button", "Refresh actions"]
+    },
+    "more_vert": {
+      "name": "more_vert",
+      "size": 20,
+      "usage": ["More options menu", "Vertical ellipsis"]
+    },
+    "add": {
+      "name": "add",
+      "size": 14,
+      "usage": ["Walk-In Patient button", "Add actions"]
+    },
+    "filter_list": {
+      "name": "filter_list",
+      "size": 14,
+      "usage": ["Filter button", "Filtering controls"]
+    },
+    "tune": {
+      "name": "tune",
+      "size": 14,
+      "usage": ["Display button", "Settings/tuning controls"]
+    },
+    "check": {
+      "name": "check",
+      "size": 18,
+      "usage": ["Checkbox checkmark", "Success indicators"]
+    },
+    "check_circle": {
+      "name": "check_circle",
+      "size": 16,
+      "usage": ["Insurance status", "Success badges"]
+    },
+    "warning_amber": {
+      "name": "warning_amber",
+      "size": 16,
+      "usage": ["Insurance warnings", "Caution indicators"]
+    },
+    "dangerous": {
+      "name": "dangerous",
+      "size": 16,
+      "usage": ["Error states", "Critical warnings"]
+    },
+    "send_to_mobile": {
+      "name": "send_to_mobile",
+      "size": 20,
+      "usage": ["Message sent status", "Row notes - message sent"]
+    },
+    "security_update_good": {
+      "name": "security_update_good",
+      "size": 20,
+      "usage": ["Message received status", "Row notes - message delivered"]
+    },
+    "security_update_warning": {
+      "name": "security_update_warning",
+      "size": 20,
+      "usage": ["Message failed status", "Row notes - message error"]
+    },
+    "chat_add_on": {
+      "name": "chat_add_on",
+      "size": 20,
+      "usage": ["Notes available", "Row notes - notes present"]
+    },
+    "warning_amber": {
+      "name": "warning_amber",
+      "size": 16,
+      "usage": ["Insurance warning", "Inconclusive status", "Warning indicators"]
+    },
+    "keyboard_arrow_down": {
+      "name": "keyboard_arrow_down",
+      "size": 20,
+      "usage": ["Collapse/expand rows", "Time group expand/collapse"]
+    },
+    "close": {
+      "name": "close",
+      "size": 20,
+      "usage": ["Close button", "Dialog close", "Modal dismiss"]
+    },
+    "search": {
+      "name": "search",
+      "size": 20,
+      "usage": ["Search input", "Filter search"]
+    },
+    "chevron_left": {
+      "name": "chevron_left",
+      "size": 20,
+      "usage": ["Back button", "Navigation left", "Previous"]
+    },
+    "chevron_right": {
+      "name": "chevron_right",
+      "size": 20,
+      "usage": ["Drill-in navigation", "Next", "Navigation right"]
+    },
+    "calendar_today": {
+      "name": "calendar_today",
+      "size": 20,
+      "usage": ["Date picker", "Calendar view toggle"]
+    },
+    "schedule": {
+      "name": "schedule",
+      "size": 20,
+      "usage": ["Time picker", "Time view toggle"]
+    }
+  },
+  "defaults": {
+    "fill": false,
+    "weight": 400,
+    "grade": 0,
+    "opticalSize": 24
+  }
+}

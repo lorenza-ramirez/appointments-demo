@@ -1,0 +1,182 @@
+/* =========================================
+   BASE BADGE PILL - Shared Foundation
+   ========================================= */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-family-main);
+  white-space: nowrap;
+  border: 1px solid;
+}
+
+/* Icon */
+.badge-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Text */
+.badge-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 0;
+}
+
+/* =========================================
+   STANDARD BADGES (Alert, Charge)
+   Padding: 5px 14px 5px 8px
+   ========================================= */
+
+.badge-default,
+.badge-success,
+.badge-alert,
+.badge-charge {
+  gap: 4px;
+  padding: 5px 14px 5px 8px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.badge-default .badge-text,
+.badge-success .badge-text,
+.badge-alert .badge-text,
+.badge-charge .badge-text {
+  line-height: 18px;
+}
+
+/* =========================================
+   INSURANCE BADGES
+   Padding: 4.5px 10px 4.5px 8px
+   ========================================= */
+
+.badge-insurance-active,
+.badge-insurance-inconclusive,
+.badge-insurance-failed,
+.insurance-badge-active,
+.insurance-badge-inconclusive,
+.insurance-badge-failed {
+  gap: 4px;
+  padding: 4.5px 10px 4.5px 8px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 500;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.badge-insurance-active .badge-text,
+.badge-insurance-inconclusive .badge-text,
+.badge-insurance-failed .badge-text,
+.insurance-badge-active .badge-text,
+.insurance-badge-inconclusive .badge-text,
+.insurance-badge-failed .badge-text {
+  line-height: 18.08px;
+  letter-spacing: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1 0 auto;
+  min-width: 0;
+}
+
+/* =========================================
+   CHIP (Tags)
+   Padding: 4.5px 8px 4.5px 8px
+   Border-radius: 8px (not pill)
+   ========================================= */
+
+.badge-chip {
+  gap: 4px;
+  padding: 4.5px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+}
+
+.badge-chip .badge-text {
+  line-height: 18px;
+  letter-spacing: -0.06px;
+}
+
+/* =========================================
+   COLOR VARIANTS
+   ========================================= */
+
+/* Default Badge */
+.badge-default {
+  background-color: var(--surface-neutral-lighter-surface);
+  border-color: var(--shape-on-surface-outlines);
+  color: var(--text-on-surface-primary);
+}
+
+/* Success Badge */
+.badge-success {
+  background-color: var(--surface-neutral-lighter-surface);
+  border-color: var(--shape-on-surface-outlines);
+  color: var(--text-on-neutral-lighter-primary);
+}
+
+/* Alert Badge */
+.badge-alert {
+  background-color: var(--surface-neutral-lighter-surface);
+  border-color: var(--shape-on-surface-outlines);
+  color: var(--text-on-surface-primary);
+}
+
+/* Alert badge icon should be red/danger color */
+.badge-alert .badge-icon {
+  color: var(--shape-semantic-danger); /* #E91916 */
+}
+
+/* Charge Badge */
+.badge-charge {
+  background-color: var(--surface-neutral-lighter-surface);
+  border-color: var(--outlines-variant1);
+  color: var(--text-on-surface-primary);
+}
+
+/* Chip (Tags) */
+.badge-chip {
+  background-color: var(--surface-neutral-lighter-variant2);
+  border-color: transparent;
+  color: var(--text-on-surface-primary);
+}
+
+/* Insurance - All have white background and gray border (per Figma) */
+/* Only the ICONS are colored, not the backgrounds */
+.badge-insurance-active,
+.insurance-badge-active,
+.badge-insurance-inconclusive,
+.insurance-badge-inconclusive,
+.badge-insurance-failed,
+.insurance-badge-failed {
+  background-color: var(--surface-neutral-lighter-surface); /* White */
+  border-color: var(--shape-on-surface-outlines); /* #E6E6E6 */
+  color: var(--text-on-neutral-lighter-primary); /* #1A1A1A */
+}
+
+/* Icon colors for insurance badges (per Figma) */
+.badge-insurance-active .badge-icon,
+.insurance-badge-active .badge-icon {
+  color: #479e4c; /* Green for active */
+}
+
+.badge-insurance-inconclusive .badge-icon,
+.insurance-badge-inconclusive .badge-icon {
+  color: #f59e0b; /* Yellow/Orange for inconclusive */
+}
+
+.badge-insurance-failed .badge-icon,
+.insurance-badge-failed .badge-icon {
+  color: #ef4444; /* Red for failed */
+}

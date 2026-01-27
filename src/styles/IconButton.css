@@ -1,0 +1,38 @@
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: var(--radius-buttons);
+  background-color: var(--surface-neutral-lighter-surface);
+  border: 1px solid var(--shape-on-surface-outlines);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 28px;
+  height: 28px;
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.icon-btn:hover:not(:disabled) {
+  background-color: var(--surface-neutral-lighter-variant1);
+}
+
+.icon-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-color: var(--shape-state-disabled-outline);
+}
+
+.icon-btn-transparent {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.icon-btn-disabled {
+  border-color: var(--shape-state-disabled-outline);
+  opacity: 0.5;
+}
