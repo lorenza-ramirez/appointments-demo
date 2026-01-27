@@ -4,7 +4,7 @@ import Button from './Button';
 import AICopilotDialog from './AICopilotDialog';
 import '../styles/PinnedCollectLayer.css';
 
-const PinnedCollectLayer = ({ appointments, timeGroups }) => {
+const PinnedCollectLayer = ({ appointments, timeGroups, activeView = 'today' }) => {
   const [aiDialogOpen, setAiDialogOpen] = useState(false);
   const [selectedAppointment, setSelectedAppointment] = useState(null);
   const [dialogPosition, setDialogPosition] = useState(null);
@@ -71,11 +71,13 @@ const PinnedCollectLayer = ({ appointments, timeGroups }) => {
 
     // Add cells for each time group
     timeGroups.forEach((group, groupIndex) => {
-      // Time group header spacer
-      cells.push(
-        <div key={`group-${groupIndex}`} className="collect-cell collect-group-spacer">
-        </div>
-      );
+      // Time group header spacer - don't render for "All Appointments" view
+      if (activeView !== 'all') {
+        cells.push(
+          <div key={`group-${groupIndex}`} className="collect-cell collect-group-spacer">
+          </div>
+        );
+      }
 
       // Only render cells if group is expanded
       if (group.expanded) {

@@ -10,6 +10,23 @@ import ChargesHoverCard from './ChargesHoverCard';
 import '../styles/TableRow.css';
 
 /**
+ * Formats combined date and time for "All Appointments" view
+ * Example: 01/13/2026 at 8:30 AM
+ */
+const formatCombinedDateTime = (appointment = {}) => {
+  if (!appointment.date || !appointment.time) return '--';
+  
+  // Parse date (YYYY-MM-DD)
+  const dateParts = appointment.date.split('-');
+  const month = dateParts[1];
+  const day = dateParts[2];
+  const year = dateParts[0];
+  
+  // Format as MM/DD/YYYY at h:mm AM/PM
+  return `${month}/${day}/${year} at ${appointment.time}`;
+};
+
+/**
  * Derives row-notes state from appointment data
  */
 const getRowNotesState = (appointment = {}) => {
@@ -30,12 +47,15 @@ const getRowNotesState = (appointment = {}) => {
   return { messageStatus, notesStatus };
 };
 
-const TableRow = ({ appointment = {} }) => {
+const TableRow = ({ appointment = {}, showCombinedDateTime = false }) => {
   const [isSelected, setIsSelected] = useState(false);
   const { messageStatus, notesStatus } = getRowNotesState(appointment);
 
   const charges = Array.isArray(appointment.charges) ? appointment.charges : [];
   const tags = Array.isArray(appointment.tags) ? appointment.tags : [];
+  
+  // Adjust first column width based on content type
+  const firstColumnWidth = showCombinedDateTime ? 200 : 85;
 
   return (
     <div className={`table-row ${isSelected ? 'row-selected' : ''}`}>
@@ -88,8 +108,8 @@ const TableRow = ({ appointment = {} }) => {
           </div>
         </div>
 
-        <div className="row-cell" style={{ width: 85 }}>
-          {appointment.time || '--'}
+        <div className="row-cell" style={{ width: firstColumnWidth }}>
+          {showCombinedDateTime ? formatCombinedDateTime(appointment) : (appointment.time || '--')}
         </div>
 
         <div className="row-cell" style={{ width: 130 }}>

@@ -11,7 +11,7 @@ import dayjs from 'dayjs';
 import '../styles/AppointmentsTable.css';
 
 const AppointmentsTableContent = () => {
-  const { filters } = useFilters();
+  const { filters, activeView } = useFilters();
 
   // Generate realistic appointment data
   const generateAppointments = () => {
@@ -210,6 +210,14 @@ const AppointmentsTableContent = () => {
 
   const [appointments] = useState(generateAppointments());
 
+  // Calculate counts for tabs
+  const todayAppointmentsCount = useMemo(() => {
+    const today = dayjs().format('YYYY-MM-DD');
+    return appointments.filter(apt => apt.date === today).length;
+  }, [appointments]);
+
+  const allAppointmentsCount = appointments.length;
+
   // Generate time groups based on appointments (grouped by hour only)
   const generateTimeGroups = () => {
     const groups = [];
@@ -250,13 +258,14 @@ const AppointmentsTableContent = () => {
     const today = dayjs().format('YYYY-MM-DD');
     
     return appointments.filter(appointment => {
-      // DEFAULT FILTER: Show only today's appointments unless date filter is explicitly set
-      if (!filters.dateTimeRange) {
-        // No explicit date filter, so show only today
+      // VIEW FILTER: Show based on active view (all vs today)
+      if (activeView === 'today' && !filters.dateTimeRange) {
+        // "Check-in Today" tab: show only today's appointments (unless date filter overrides)
         if (appointment.date !== today) {
           return false;
         }
       }
+      // If activeView === 'all', show all dates by default (unless date filter applies)
       
       // Date and Time Range filter (when explicitly set)
       if (filters.dateTimeRange) {
@@ -288,7 +297,23 @@ const AppointmentsTableContent = () => {
 
       return true;
     });
-  }, [appointments, filters]);
+  }, [appointments, filters, activeView]);
+
+  // Sort appointments by date + time for "All Appointments" view
+  const sortedAppointments = useMemo(() => {
+    if (activeView !== 'all') return filteredAppointments;
+    
+    return [...filteredAppointments].sort((a, b) => {
+      // First sort by date
+      if (a.date !== b.date) {
+        return a.date.localeCompare(b.date);
+      }
+      // Then by time
+      const timeA = dayjs(`${a.date} ${a.time}`, 'YYYY-MM-DD h:mm a');
+      const timeB = dayjs(`${b.date} ${b.time}`, 'YYYY-MM-DD h:mm a');
+      return timeA.isBefore(timeB) ? -1 : 1;
+    });
+  }, [filteredAppointments, activeView]);
 
   // Regenerate time groups based on filtered appointments
   const filteredTimeGroups = useMemo(() => {
@@ -320,53 +345,69 @@ const AppointmentsTableContent = () => {
 
   return (
     <div className="appointments-table">
-      <PageHeader />
+      <PageHeader 
+        allAppointmentsCount={allAppointmentsCount}
+        todayAppointmentsCount={todayAppointmentsCount}
+      />
       <FilterHeader />
       <FilterFlyout />
       <div className="table-shell">
         <div className="scroll-viewport">
           <div className="scrollable-content">
-            <TableHeader />
+            <TableHeader showDateTimeColumn={activeView === 'all'} />
             <div className="table-body">
-              {filteredTimeGroups.map((group, groupIndex) => {
-                // Extract hour and period from group time (e.g., "8:00 am" -> hour: "8", period: "am")
-                const [hourPart, period] = group.time.split(' ');
-                const hourStr = hourPart.split(':')[0];
-                
-                // Filter appointments that start within this hour
-                const groupAppointments = filteredAppointments.filter(apt => {
-                  const aptTime = apt.time.toLowerCase();
-                  return aptTime.startsWith(`${hourStr}:`) && aptTime.includes(period);
-                });
-                
-                return (
-                  <div key={groupIndex} className="time-group">
-                    <div 
-                      className="time-group-header" 
-                      onClick={() => toggleGroup(groupIndex)}
-                      style={{ cursor: 'pointer' }}
-                    >
-                      <div className={`time-group-chevron ${!group.expanded ? 'collapsed' : ''}`}>
-                        <IconButton 
-                          iconName="keyboard_arrow_down"
-                          variant="transparent"
-                        />
+              {activeView === 'all' ? (
+                // Flat list for "All Appointments" - no grouping
+                sortedAppointments.map((appointment) => (
+                  <TableRow 
+                    key={appointment.id} 
+                    appointment={appointment} 
+                    showCombinedDateTime={true}
+                  />
+                ))
+              ) : (
+                // Grouped view for "Check-in Today"
+                filteredTimeGroups.map((group, groupIndex) => {
+                  // Extract hour and period from group time (e.g., "8:00 am" -> hour: "8", period: "am")
+                  const [hourPart, period] = group.time.split(' ');
+                  const hourStr = hourPart.split(':')[0];
+                  
+                  // Filter appointments that start within this hour
+                  const groupAppointments = filteredAppointments.filter(apt => {
+                    const aptTime = apt.time.toLowerCase();
+                    return aptTime.startsWith(`${hourStr}:`) && aptTime.includes(period);
+                  });
+                  
+                  return (
+                    <div key={groupIndex} className="time-group">
+                      <div 
+                        className="time-group-header" 
+                        onClick={() => toggleGroup(groupIndex)}
+                        style={{ cursor: 'pointer' }}
+                      >
+                        <div className={`time-group-chevron ${!group.expanded ? 'collapsed' : ''}`}>
+                          <IconButton 
+                            iconName="keyboard_arrow_down"
+                            variant="transparent"
+                          />
+                        </div>
+                        <span className="time-group-text">
+                          {group.time} ({group.count})
+                        </span>
                       </div>
-                      <span className="time-group-text">
-                        {group.time} ({group.count})
-                      </span>
+                      {group.expanded && groupAppointments.map((appointment) => (
+                        <TableRow key={appointment.id} appointment={appointment} />
+                      ))}
                     </div>
-                    {group.expanded && groupAppointments.map((appointment) => (
-                      <TableRow key={appointment.id} appointment={appointment} />
-                    ))}
-                  </div>
-                );
-              })}
+                  );
+                })
+              )}
             </div>
           </div>
           <PinnedCollectLayer 
             appointments={filteredAppointments} 
             timeGroups={filteredTimeGroups}
+            activeView={activeView}
           />
         </div>
       </div>

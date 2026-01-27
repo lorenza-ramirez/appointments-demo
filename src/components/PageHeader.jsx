@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useFilters } from '../contexts/FiltersContext';
 import Button from './Button';
 import IconButton from './IconButton';
 import Divider from './Divider';
@@ -7,7 +8,8 @@ import '../styles/PageHeader.css';
 
 const BREAKPOINT = 1100; // Width threshold for responsive behavior
 
-const PageHeader = () => {
+const PageHeader = ({ allAppointmentsCount = 876, todayAppointmentsCount = 80 }) => {
+  const { activeView, setActiveView } = useFilters();
   const [isCompact, setIsCompact] = useState(false);
   const headerRef = useRef(null);
 
@@ -45,12 +47,24 @@ const PageHeader = () => {
     <div className="page-header" ref={headerRef}>
       <div className="page-header-bar">
         <div className="page-header-tabs">
-          <div className="tab-item">
-            <span className="tab-text tab-inactive">All Appointments (876)</span>
+          <div 
+            className={`tab-item ${activeView === 'all' ? 'tab-active' : ''}`}
+            onClick={() => setActiveView('all')}
+            style={{ cursor: 'pointer' }}
+          >
+            <span className={`tab-text ${activeView === 'all' ? '' : 'tab-inactive'}`}>
+              All Appointments ({allAppointmentsCount})
+            </span>
           </div>
           <Divider orientation="vertical" />
-          <div className="tab-item tab-active">
-            <span className="tab-text">Check-in Today (80)</span>
+          <div 
+            className={`tab-item ${activeView === 'today' ? 'tab-active' : ''}`}
+            onClick={() => setActiveView('today')}
+            style={{ cursor: 'pointer' }}
+          >
+            <span className={`tab-text ${activeView === 'today' ? '' : 'tab-inactive'}`}>
+              Check-in Today ({todayAppointmentsCount})
+            </span>
           </div>
         </div>
 

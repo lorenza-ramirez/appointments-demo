@@ -35,6 +35,7 @@ export const FiltersProvider = ({ children }) => {
   });
 
   const [isFlyoutOpen, setIsFlyoutOpen] = useState(false);
+  const [activeView, setActiveView] = useState('today'); // 'all' or 'today'
 
   const updateFilter = (key, value) => {
     setFilters(prev => ({
@@ -111,6 +112,8 @@ export const FiltersProvider = ({ children }) => {
     toggleFlyout,
     openFlyout,
     closeFlyout,
+    activeView,
+    setActiveView,
   };
 
   return (

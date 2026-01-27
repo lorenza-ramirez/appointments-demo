@@ -2,15 +2,18 @@ import React from 'react';
 import Checkbox from './Checkbox';
 import '../styles/TableHeader.css';
 
-const TableHeader = () => {
+const TableHeader = ({ showDateTimeColumn = false }) => {
+  const firstColumnWidth = showDateTimeColumn ? '200px' : '85px';
+  const firstColumnLabel = showDateTimeColumn ? 'Date and Time' : 'Time';
+  
   return (
     <div className="table-header">
       <div className="table-header-content">
         <div className="left-utility">
           <Checkbox />
         </div>
-        <div className="header-cell" style={{ width: '85px' }}>
-          <span>Time</span>
+        <div className="header-cell" style={{ width: firstColumnWidth }}>
+          <span>{firstColumnLabel}</span>
         </div>
         <div className="header-cell" style={{ width: '130px' }}>
           <span>Patient</span>
