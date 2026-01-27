@@ -150,7 +150,7 @@ const TableRow = ({ appointment = {}, showCombinedDateTime = false }) => {
         </div>
 
         <div className="row-cell charges-cell" style={{ width: 460 }}>
-          <div className="charges-badge-wrapper">
+          <ChargesHoverCard chargesDetails={appointment.chargesDetails}>
             {charges.map((charge, i) => (
               <Badge key={`${charge}-${i}`} variant="charge" iconName="monetization_on">
                 {charge}
@@ -161,8 +161,7 @@ const TableRow = ({ appointment = {}, showCombinedDateTime = false }) => {
                 {appointment.balance}
               </Badge>
             )}
-            <ChargesHoverCard chargesDetails={appointment.chargesDetails} />
-          </div>
+          </ChargesHoverCard>
         </div>
 
         <div className="row-cell" style={{ width: 323 }}>
