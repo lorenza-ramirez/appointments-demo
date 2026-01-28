@@ -98,32 +98,41 @@ const TableRow = ({ appointment = {}, showCombinedDateTime = false }) => {
 
   /**
    * Handle row click - navigate to appointment details unless clicking interactive element
+   * Passes full appointment data through router state
    */
   const handleRowClick = (e) => {
     if (isInteractiveElement(e.target)) {
       return; // Don't navigate if clicking interactive elements
     }
-    navigate(`/appointments/${appointment.id}`);
+    navigate(`/appointments/${appointment.id}`, { 
+      state: { appointment } 
+    });
   };
 
   /**
    * Handle keyboard navigation - Enter or Space to open appointment details
+   * Passes full appointment data through router state
    */
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
       if (!isInteractiveElement(e.target)) {
         e.preventDefault(); // Prevent space from scrolling
-        navigate(`/appointments/${appointment.id}`);
+        navigate(`/appointments/${appointment.id}`, { 
+          state: { appointment } 
+        });
       }
     }
   };
 
   /**
    * Handle patient link click - prevent default and use router navigation
+   * Passes full appointment data through router state
    */
   const handlePatientLinkClick = (e) => {
     e.preventDefault();
-    navigate(`/appointments/${appointment.id}`);
+    navigate(`/appointments/${appointment.id}`, { 
+      state: { appointment } 
+    });
   };
 
   return (

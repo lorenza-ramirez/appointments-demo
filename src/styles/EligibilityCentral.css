@@ -1,0 +1,209 @@
+/* =========================
+   Eligibility Central
+   ========================= */
+
+.eligibility-central-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* =========================
+   Header
+   ========================= */
+
+.eligibility-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+}
+
+.eligibility-title-container {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.eligibility-title {
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  font-weight: var(--font-weight-medium, 500);
+  line-height: 24px;
+  color: var(--text-on-neutral-lighter-primary, #1a1a1a);
+  margin: 0;
+}
+
+/* =========================
+   Content
+   ========================= */
+
+.eligibility-content {
+  padding-left: 24px;
+  width: 100%;
+}
+
+.eligibility-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  background: var(--surface-neutral-lighter-variant1, #f7f7f7);
+  border-radius: 8px;
+  width: 100%;
+}
+
+/* =========================
+   Card Header
+   ========================= */
+
+.eligibility-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.eligibility-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.primary-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(27, 131, 228, 0.12);
+  color: var(--text-on-surface-primary, #0f0f0f);
+  padding: 5px 12px;
+  border-radius: var(--radius-badges, 50px);
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-xs, 12px);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--line-height-s, 18px);
+  text-align: center;
+}
+
+.primary-badge .badge-text {
+  line-height: var(--line-height-s, 18px);
+}
+
+.inconclusive-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 14px 5px 8px;
+  border-radius: var(--radius-badges, 50px);
+  background: rgba(255, 138, 0, 0.12);
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-xs, 12px);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--line-height-s, 18px);
+  color: var(--text-on-surface-primary, #0f0f0f);
+}
+
+.inconclusive-badge .icon {
+  color: var(--shape-semantic-warning, #cc7a00);
+  flex-shrink: 0;
+}
+
+.inconclusive-badge .badge-text {
+  line-height: var(--line-height-s, 18px);
+}
+
+.eligibility-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* =========================
+   Details Grid
+   ========================= */
+
+.eligibility-details-grid {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+}
+
+.eligibility-column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.eligibility-field-row {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  height: 28px;
+  width: 100%;
+}
+
+.eligibility-field-row .field-label {
+  flex-shrink: 0;
+  width: 100px;
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-s, 14px);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--line-height-m, 24px);
+  color: #666;
+  display: flex;
+  align-items: center;
+}
+
+.eligibility-field-row .field-value {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-s, 14px);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--line-height-m, 24px);
+  color: var(--text-on-neutral-lighter-primary, #1a1a1a);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* =========================
+   Divider
+   ========================= */
+
+.eligibility-divider {
+  width: 100%;
+  margin: 0;
+}
+
+/* =========================
+   Responsive Design
+   ========================= */
+
+@media (max-width: 768px) {
+  .eligibility-details-grid {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .eligibility-field-row .field-label {
+    width: 80px;
+  }
+
+  .eligibility-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

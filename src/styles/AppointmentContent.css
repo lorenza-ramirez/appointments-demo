@@ -1,0 +1,267 @@
+/* =========================
+   Appointment Content
+   ========================= */
+
+.appointment-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 24px 0;
+  overflow-x: hidden;
+}
+
+/* =========================
+   Title Section
+   ========================= */
+
+.appointment-title-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  padding-bottom: 8px;
+}
+
+.appointment-title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.appointment-id {
+  flex: 1;
+  font-family: var(--font-family-main);
+  font-size: 23px;
+  font-weight: var(--font-weight-medium, 500);
+  line-height: 32px;
+  color: #000000;
+  margin: 0;
+}
+
+.copy-button-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-pill, 50px);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: var(--text-on-neutral-lighter-primary, #1a1a1a);
+  opacity: 0.6;
+}
+
+.copy-button-icon:hover {
+  background: var(--surface-neutral-lighter-variant1, #f7f7f7);
+  opacity: 1;
+}
+
+.copy-button-icon:active {
+  transform: scale(0.95);
+}
+
+.copy-icon-svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* =========================
+   Appointment Info Section
+   ========================= */
+
+.appointment-info-section {
+  width: 100%;
+}
+
+/* =========================
+   Collapsible Section
+   ========================= */
+
+.collapsible-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+}
+
+.section-title-container {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.expand-icon {
+  transition: transform 0.2s ease;
+}
+
+.expand-icon.collapsed {
+  transform: rotate(-90deg);
+}
+
+.section-title {
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  font-weight: var(--font-weight-medium, 500);
+  line-height: 24px;
+  color: var(--text-on-neutral-lighter-primary, #1a1a1a);
+  margin: 0;
+}
+
+.section-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-content {
+  padding-left: 24px;
+  width: 100%;
+}
+
+/* =========================
+   Appointment Details Card
+   ========================= */
+
+.appointment-details-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  background: var(--surface-neutral-lighter-variant1, #f7f7f7);
+  border-radius: 8px;
+  width: 100%;
+}
+
+.details-grid {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+}
+
+.details-column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* =========================
+   Field Row
+   ========================= */
+
+.field-row {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  height: 28px;
+  width: 100%;
+}
+
+.field-label {
+  flex-shrink: 0;
+  width: 100px;
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-s, 14px);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--line-height-m, 24px);
+  color: #666;
+  display: flex;
+  align-items: center;
+}
+
+.field-value {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-s, 14px);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--line-height-m, 24px);
+  color: var(--text-on-neutral-lighter-primary, #1a1a1a);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Status Badge */
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+  border-radius: var(--radius-badges, 50px);
+}
+
+.status-text {
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-xs, 12px);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--line-height-s, 18px);
+  text-align: center;
+}
+
+.status-text.success {
+  color: var(--shape-semantic-success, #3f8d5c);
+}
+
+.status-badge .icon {
+  color: var(--shape-semantic-success, #3f8d5c);
+}
+
+/* =========================
+   Insurance Section
+   ========================= */
+
+.insurance-divider {
+  width: 100%;
+  margin: 0;
+}
+
+.insurance-grid {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+}
+
+/* =========================
+   Responsive Design
+   ========================= */
+
+@media (max-width: 768px) {
+  .details-grid,
+  .insurance-grid {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .field-label {
+    width: 80px;
+  }
+
+  .appointment-content-wrapper {
+    padding: 16px 0;
+  }
+}

@@ -1,0 +1,362 @@
+/* =========================
+   Appointment Details Page
+   ========================= */
+
+.appointment-details-page {
+  min-height: 100vh;
+  background: var(--surface-neutral-lighter-surface, #ffffff);
+}
+
+/* Utility class for rotating icons */
+.rotate-180 {
+  transform: rotate(180deg);
+}
+
+.appointment-details-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  background: var(--surface-neutral-lighter-surface, #ffffff);
+  border: 1px solid var(--shape-on-surface-outlines, #e6e6e6);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* =========================
+   1. Navigation Header
+   ========================= */
+
+.navigation-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 16px 12px 12px;
+  background: var(--surface-base, #ffffff);
+  border-bottom: 1px solid var(--shape-on-surface-outlines, #e6e6e6);
+  flex-shrink: 0;
+}
+
+.nav-actions {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Breadcrumbs */
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.breadcrumb-link {
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-s, 14px);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--line-height-m, 24px);
+  color: var(--text-on-surface-primary, #666);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.breadcrumb-link:hover {
+  color: var(--text-on-surface-primary, #0f0f0f);
+}
+
+.breadcrumb-separator {
+  font-family: var(--font-family-main);
+  font-size: 18px;
+  font-weight: var(--font-weight-medium, 500);
+  line-height: 28px;
+  color: var(--shape-on-surface-outlines, #e6e6e6);
+}
+
+.breadcrumb-current {
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-s, 14px);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--line-height-m, 24px);
+  color: var(--text-on-surface-primary, #0f0f0f);
+}
+
+/* Page Controls */
+.page-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-counter {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.current-page {
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-s, 14px);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--line-height-m, 24px);
+  color: var(--text-on-surface-primary, #0f0f0f);
+}
+
+.page-separator {
+  font-family: var(--font-family-main);
+  font-size: 18px;
+  font-weight: var(--font-weight-medium, 500);
+  line-height: 28px;
+  color: var(--shape-on-surface-outlines, #e6e6e6);
+}
+
+.total-pages {
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-s, 14px);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--line-height-m, 24px);
+  color: #999;
+}
+
+.nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+/* Header Actions */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* =========================
+   Content Area
+   ========================= */
+
+.content-area {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  padding: 12px;
+  background: var(--surface-neutral-lighter-variant1, #f7f7f7);
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* =========================
+   2. Controls Panel (Left)
+   ========================= */
+
+.controls-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-neutral-lighter-surface, #ffffff);
+  border: 1px solid var(--shape-on-surface-outlines, #e6e6e6);
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  height: 100%;
+  transition: width 0.2s ease;
+}
+
+.controls-panel.collapsed {
+  width: 60px;
+}
+
+.controls-panel:not(.collapsed) {
+  width: 240px;
+}
+
+.controls-panel-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--shape-on-surface-outlines, #e6e6e6);
+}
+
+.controls-panel-content {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+/* =========================
+   3. Appointment Detail Main
+   ========================= */
+
+.appointment-detail-main {
+  display: flex;
+  flex: 1;
+  gap: 0;
+  background: var(--surface-neutral-lighter-surface, #ffffff);
+  border: 1px solid var(--shape-on-surface-outlines, #e6e6e6);
+  border-radius: 8px;
+  overflow: hidden;
+  min-width: 0;
+  height: 100%;
+}
+
+.appointment-information {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+.appointment-info-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--shape-on-surface-outlines, #e6e6e6);
+  flex-shrink: 0;
+}
+
+.appointment-info-title {
+  flex: 1;
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--line-height-m, 24px);
+  color: var(--text-on-neutral-lighter-primary, #1a1a1a);
+  margin: 0;
+}
+
+.appointment-info-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.appointment-content {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  padding: 0 24px;
+}
+
+.content-placeholder {
+  padding: 24px;
+}
+
+/* =========================
+   3.1. Properties Panel
+   ========================= */
+
+.properties-panel {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  height: 100%;
+  border-left: 1px solid var(--shape-on-surface-outlines, #e6e6e6);
+  background: var(--surface-neutral-lighter-surface, #ffffff);
+  flex-shrink: 0;
+}
+
+.properties-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--shape-on-surface-outlines, #e6e6e6);
+}
+
+.properties-title {
+  flex: 1;
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--line-height-m, 24px);
+  color: var(--text-on-neutral-lighter-primary, #1a1a1a);
+  margin: 0;
+}
+
+.properties-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+/* =========================
+   4. Copilot Bar (Right)
+   ========================= */
+
+.copilot-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-neutral-lighter-surface, #ffffff);
+  border: 1px solid var(--shape-on-surface-outlines, #e6e6e6);
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  height: 100%;
+  transition: width 0.2s ease;
+}
+
+.copilot-panel.collapsed {
+  width: 60px;
+}
+
+.copilot-panel:not(.collapsed) {
+  width: 300px;
+}
+
+.copilot-panel-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+}
+
+.copilot-icon {
+  background: var(--gradient-ai);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.copilot-panel-content {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+/* =========================
+   Responsive Adjustments
+   ========================= */
+
+@media (max-width: 1200px) {
+  .controls-panel:not(.collapsed) {
+    width: 200px;
+  }
+  
+  .copilot-panel:not(.collapsed) {
+    width: 250px;
+  }
+  
+  .properties-panel {
+    width: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navigation-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  
+  .controls-panel.collapsed,
+  .copilot-panel.collapsed {
+    display: none;
+  }
+}
