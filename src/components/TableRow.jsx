@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Checkbox from './Checkbox';
 import Badge from './Badge';
 import InsuranceBadge from './InsuranceBadge';
@@ -8,6 +9,7 @@ import PatientHoverCard from './PatientHoverCard';
 import AlertsHoverCard from './AlertsHoverCard';
 import ChargesHoverCard from './ChargesHoverCard';
 import '../styles/TableRow.css';
+
 
 /**
  * Formats combined date and time for "All Appointments" view
@@ -49,6 +51,7 @@ const getRowNotesState = (appointment = {}) => {
 
 const TableRow = ({ appointment = {}, showCombinedDateTime = false }) => {
   const [isSelected, setIsSelected] = useState(false);
+  const navigate = useNavigate();
   const { messageStatus, notesStatus } = getRowNotesState(appointment);
 
   const charges = Array.isArray(appointment.charges) ? appointment.charges : [];
@@ -57,8 +60,82 @@ const TableRow = ({ appointment = {}, showCombinedDateTime = false }) => {
   // Adjust first column width based on content type
   const firstColumnWidth = showCombinedDateTime ? 200 : 85;
 
+  /**
+   * Checks if the click target is an interactive element that should prevent row navigation
+   * Interactive elements: checkboxes, buttons, links, badges, icons, hover cards
+   */
+  const isInteractiveElement = (target) => {
+    // Check if target or any parent up to row-content is interactive
+    let element = target;
+    while (element && !element.classList?.contains('row-content')) {
+      // Check for interactive elements and their wrappers
+      if (
+        element.tagName === 'A' ||
+        element.tagName === 'BUTTON' ||
+        element.tagName === 'INPUT' ||
+        element.classList?.contains('row-checkbox') ||
+        element.classList?.contains('row-notes') ||
+        element.classList?.contains('patient-link') ||
+        element.classList?.contains('patient-hover-card') ||
+        element.classList?.contains('alerts-hover-card') ||
+        element.classList?.contains('charges-hover-card') ||
+        element.classList?.contains('badge') ||
+        element.classList?.contains('icon-button') ||
+        element.closest('.row-checkbox') ||
+        element.closest('.row-notes') ||
+        element.closest('.patient-hover-card') ||
+        element.closest('.alerts-hover-card') ||
+        element.closest('.charges-hover-card') ||
+        element.closest('.badge') ||
+        element.closest('.icon-button')
+      ) {
+        return true;
+      }
+      element = element.parentElement;
+    }
+    return false;
+  };
+
+  /**
+   * Handle row click - navigate to appointment details unless clicking interactive element
+   */
+  const handleRowClick = (e) => {
+    if (isInteractiveElement(e.target)) {
+      return; // Don't navigate if clicking interactive elements
+    }
+    navigate(`/appointments/${appointment.id}`);
+  };
+
+  /**
+   * Handle keyboard navigation - Enter or Space to open appointment details
+   */
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      if (!isInteractiveElement(e.target)) {
+        e.preventDefault(); // Prevent space from scrolling
+        navigate(`/appointments/${appointment.id}`);
+      }
+    }
+  };
+
+  /**
+   * Handle patient link click - prevent default and use router navigation
+   */
+  const handlePatientLinkClick = (e) => {
+    e.preventDefault();
+    navigate(`/appointments/${appointment.id}`);
+  };
+
   return (
-    <div className={`table-row ${isSelected ? 'row-selected' : ''}`}>
+    <div 
+      className={`table-row ${isSelected ? 'row-selected' : ''}`}
+      onClick={handleRowClick}
+      onKeyDown={handleKeyDown}
+      tabIndex={0}
+      role="button"
+      aria-label={`View details for ${appointment.patient || 'appointment'}`}
+      style={{ cursor: 'pointer' }}
+    >
       <div className="row-content">
         <div className="left-actions">
           <div className="row-checkbox">
@@ -114,7 +191,11 @@ const TableRow = ({ appointment = {}, showCombinedDateTime = false }) => {
 
         <div className="row-cell" style={{ width: 130 }}>
           <div className="patient-link-wrapper">
-            <a href="#" className="patient-link">
+            <a 
+              href="#" 
+              className="patient-link"
+              onClick={handlePatientLinkClick}
+            >
               {appointment.patient || 'Unknown'}
             </a>
             <PatientHoverCard patient={appointment.patientDetails} />
